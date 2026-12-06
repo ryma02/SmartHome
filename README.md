@@ -60,4 +60,45 @@ The original command-line client can also be started using:
 4. View confirmations and error messages in the Server messages section.
 5. Click Disconnect to safely leave the server.
 
-Device states are stored centrally on the server. Other connected clients can retrieve updated states using
+Device states are stored centrally on the server. Other connected clients can retrieve updated states using the Refresh button.
+
+### Message Format
+
+| Message | Purpose |
+|---|---|
+| LOGIN username | Log in to the server |
+| LIST | Request current device states |
+| SET light ON | Turn the light on |
+| SET fan OFF | Turn the fan off |
+| SET lock UNLOCKED | Unlock the door |
+| QUIT | Disconnect from the server |
+| OK | Successful operation |
+| ERR | Error response |
+| DEVICES | Current device states |
+
+### Project Files
+
+| File or folder | Description |
+|---|---|
+| Week6 | First TCP connection milestone |
+| Week8/server.py | Multi-client TCP server |
+| Week8/client.py | Command-line client |
+| Week8/gui_client.py | Graphical client |
+| Week8/start.py | Automatic server and client launcher |
+| test_notes.md | Testing documentation |
+
+### Technologies Used
+
+Python, TCP sockets, threading, Tkinter and GitHub.
+
+### Team Members
+
+- Wafaa Rahman
+- Zoha Momen
+- Ryma Alhamawi
+- Misbah Khan
+- Rahaf ElBaghdadi
+
+### Acknowledgements
+
+ChatGPT was used to assist with code development, debugging and documentation support.
