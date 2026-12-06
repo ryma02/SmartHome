@@ -1,47 +1,63 @@
 # Simple Smart-Home Control
 
-Python TCP socket project for SE239.
+## SE239 – Network Programming
 
-## Requirements
+### Project Overview
+
+Simple Smart-Home Control is a Python client-server application that allows multiple users to control simulated smart-home devices through a graphical user interface. All clients communicate with a central server using TCP sockets.
+
+### Main Features
+
+- Username login
+- Multiple simultaneous client connections
+- Light and fan ON/OFF control
+- Door locking and unlocking
+- Shared device states
+- Device status refresh
+- Invalid command handling
+- Normal and unexpected disconnection handling
+- Graphical user interface using Tkinter
+
+### Requirements
+
 - Python 3
+- Tkinter
+- Python socket and threading libraries
 
-## Week 6: First connection
-1. Open a terminal in the `Week6` folder.
-2. Run `python server.py`.
-3. Open a second terminal in the same folder.
-4. Run `python client.py`.
-5. Capture a screenshot showing the server receiving the message and the client receiving the reply.
+The application runs locally using IP address `127.0.0.1` and port `5000`.
 
-The Week 6 server handles one client for this simple connection demonstration.
+### How to Run
 
-## Week 8: Multiple clients
-1. Open a terminal in the `Week8` folder.
-2. Run `python server.py`.
-3. Open three or more additional terminals in the `Week8` folder.
-4. In each terminal, run `python client.py`.
-5. Give each client a different username.
-6. In each client, run `LIST`.
-7. From one client, run `SET light ON`.
-8. From another client, run `LIST` and check that it also shows `light:ON`.
-9. Type `QUIT` in a client to disconnect it.
+Download or clone the repository and open a terminal in the `Smart-Home-Control/Week8` folder.
 
-Use unique usernames. The server rejects a username that is already in use.
+**Option 1: Automatic startup**
 
-## Message format
-- `LOGIN <username>`: client asks to join.
-- `OK LOGIN <username>`: server confirms login.
-- `LIST`: client asks for device status.
-- `DEVICES ...`: server returns the shared device status.
-- `SET <device> <state>`: client asks to change a device.
-- `OK <device> <state>`: server confirms the change.
-- `ERR ...`: server reports an invalid request.
-- `QUIT`: client requests a clean disconnect.
-- `OK BYE`: server confirms disconnect.
+Run:
 
-Devices:
-- `light`: `ON` or `OFF`
-- `fan`: `ON` or `OFF`
-- `lock`: `LOCKED` or `UNLOCKED`
+    python3 start.py
 
-## Important
-The server stores the shared device state. All connected clients communicate with the same server, so a change made by one client is visible when another client runs `LIST`.
+This starts the server and opens three graphical client windows. Enter a different username in each window and click Connect.
+
+**Option 2: Manual startup**
+
+Start the server:
+
+    python3 server.py
+
+Open three separate terminals in the same folder. In each terminal, run:
+
+    python3 gui_client.py
+
+The original command-line client can also be started using:
+
+    python3 client.py
+
+### Using the Application
+
+1. Enter a unique username and click Connect.
+2. Use the device buttons to control the light, fan and door lock.
+3. Click Refresh device status to retrieve the latest device states from the server.
+4. View confirmations and error messages in the Server messages section.
+5. Click Disconnect to safely leave the server.
+
+Device states are stored centrally on the server. Other connected clients can retrieve updated states using
