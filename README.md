@@ -62,6 +62,8 @@ The original command-line client can also be started using:
 
 Device states are stored centrally on the server. Other connected clients can retrieve updated states using the Refresh button.
 
+Note: use py start.py or python start.py for windows, as python3 may not work.
+
 ### Message Format
 
 | Message | Purpose |
